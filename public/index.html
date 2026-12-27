@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FinStart — a small, practical financial literacy course built around your real numbers in CZK, EUR or USD, with lessons, quizzes and a clear next-step plan.">
+  <meta name="theme-color" content="#0e6047">
+  <title>FinStart — Money, made clear.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a7 7 0 1 0 10.7 10.7Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="icon-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="icon-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="icon-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-1.5 4L16 12H5"/></symbol>
+    <symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 10 4.1-1.6 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h13v4"/><path d="M4 7v10a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2Z"/><path d="M16 13h.01"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  </svg>
+
+  <!-- Boot loading state -->
+  <div class="boot-screen" id="boot-screen" role="status" aria-live="polite">
+    <div class="boot-card">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-trend"></use></svg></span>
+      <span class="boot-spinner" aria-hidden="true"></span>
+      <p>Opening FinStart…</p>
+    </div>
+  </div>
+
+  <!-- Auth screen (login / register) -->
+  <section class="auth-screen" id="auth-screen" role="main" aria-labelledby="auth-title" hidden>
+    <div class="auth-art">
+      <div class="brand auth-brand">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-trend"></use></svg></span>
+        <span class="brand-text"><span class="brand-name">FinStart</span><span class="brand-sub">Money, made clear</span></span>
+      </div>
+      <div class="auth-art-copy">
+        <p class="eyebrow eyebrow-light"><span class="pulse-dot" aria-hidden="true"></span>Financial literacy · CZK · EUR · USD</p>
+        <h1 id="auth-title">Money,<br><em>made clear.</em></h1>
+        <p class="auth-lede">Learn the basics, build your own plan in CZK, EUR or USD, and track every month — spending, budgets, quizzes and progress saved to your private account.</p>
+        <ul class="auth-features">
+          <li>
+            <span class="auth-feature-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+            <div><strong>8 lessons + 16 quiz questions</strong><span>Plain-language money basics with instant feedback.</span></div>
+          </li>
+          <li>
+            <span class="auth-feature-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+            <div><strong>Monthly spending tracker &amp; budgets</strong><span>Log expenses, set month-by-month limits and export CSV.</span></div>
+          </li>
+          <li>
+            <span class="auth-feature-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+            <div><strong>Your plan recalculates from your salary</strong><span>Dashboard, lessons, payoff roadmap and next steps stay in sync.</span></div>
+          </li>
+        </ul>
+      </div>
+      <p class="auth-art-foot">General financial education — not individual financial advice.</p>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <span class="panel-kicker">Your FinStart account</span>
+          <div class="lang-switch" role="group" aria-label="Language" data-lang-switch>
+            <button type="button" class="lang-btn is-active" data-set-lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+            <button type="button" class="lang-btn" data-set-lang="cs" aria-pressed="false" aria-label="Čeština" title="Čeština">CZ</button>
+          </div>
+        </div>
+        <div class="auth-card-head">
+          <h2 id="auth-form-title">Welcome back</h2>
+          <p id="auth-form-sub">Log in to continue your lessons and monthly spending tracker.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button class="auth-tab is-active" type="button" role="tab" id="auth-tab-login" aria-selected="true" aria-controls="login-form" data-auth-tab="login">Log in</button>
+          <button class="auth-tab" type="button" role="tab" id="auth-tab-register" aria-selected="false" aria-controls="register-form" data-auth-tab="register">Create account</button>
+        </div>
+
+        <p class="form-error" id="auth-error" role="alert" hidden></p>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="login-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Your password" required>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Log in</button>
+        </form>
+
+        <form class="auth-form" id="register-form" novalidate hidden>
+          <label class="field">
+            <span>Name</span>
+            <input type="text" id="register-name" name="name" maxlength="40" autocomplete="name" placeholder="e.g. Alex" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="register-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="register-password" name="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+            <small>At least 8 characters. Stored securely as a one-way hash.</small>
+          </label>
+          <label class="field">
+            <span>Currency</span>
+            <select id="register-currency" name="currency">
+              <option value="CZK">CZK — Czech koruna</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="USD">USD — US dollar</option>
+            </select>
+            <small>You can switch currency any time — amounts convert automatically.</small>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="register-submit">Create account</button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+        <button type="button" class="btn btn-outline btn-block" id="demo-login-btn">
+          <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg><span>Explore the demo account</span>
+        </button>
+        <p class="auth-note">Each demo login gets a fresh randomized profile — currency (CZK, EUR or USD), salary, spending, budgets, card balance and progress — so the numbers change every time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- App (visible when logged in) -->
+  <div id="app-shell" hidden>
+  <!-- Mobile top bar -->
+  <header class="mobile-bar">
+    <a class="brand brand-mobile" href="#overview" aria-label="FinStart — back to top">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-trend"></use></svg></span>
+      <span class="brand-text"><span class="brand-name">FinStart</span><span class="brand-sub">Money, made clear</span></span>
+    </a>
+    <div class="mobile-actions">
+      <span class="profile-avatar mobile-avatar" id="mobile-profile-avatar" aria-hidden="true">U</span>
+      <button class="icon-button lang-toggle-btn" type="button" data-lang-toggle aria-label="Switch language" title="Switch language">CZ</button>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+        <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+      </button>
+      <button class="icon-button menu-toggle" type="button" id="menu-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <svg class="icon menu-icon-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        <svg class="icon menu-icon-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="backdrop" data-backdrop aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <a class="brand" href="#overview" aria-label="FinStart — back to top">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-trend"></use></svg></span>
+        <span class="brand-text"><span class="brand-name">FinStart</span><span class="brand-sub">Money, made clear</span></span>
+      </a>
+
+      <div class="profile-card account-card">
+        <span class="profile-avatar" id="profile-avatar" aria-hidden="true">U</span>
+        <span class="profile-info">
+          <span class="profile-label">Signed in</span>
+          <span class="profile-name" id="profile-name">Learner</span>
+          <span class="profile-email" id="profile-email"></span>
+        </span>
+        <button class="icon-button" type="button" data-logout aria-label="Log out" title="Log out">
+          <svg class="icon" aria-hidden="true"><use href="#icon-logout"></use></svg>
+        </button>
+      </div>
+
+      <label class="currency-picker">
+        <span class="currency-picker-label">Currency</span>
+        <select class="currency-select" data-currency-select aria-label="Display currency">
+          <option value="CZK">CZK — Czech koruna</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="USD">USD — US dollar</option>
+        </select>
+      </label>
+
+      <nav class="side-nav" aria-label="Sections">
+        <p class="nav-label">Overview</p>
+        <a class="nav-link active" href="#overview" data-nav="overview" aria-current="location">
+          <svg class="icon nav-icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="#money" data-nav="money">
+          <svg class="icon nav-icon" aria-hidden="true"><use href="#icon-wallet"></use></svg>
+          <span>My money</span>
+        </a>
+
+        <p class="nav-label">Lessons</p>
+        <a class="nav-link nav-lesson" href="#lesson-1" data-nav="lesson-1">
+          <span class="nav-num" aria-hidden="true">1</span><span class="nav-title">Money basics</span>
+          <svg class="icon nav-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+        </a>
+        <a class="nav-link nav-lesson" href="#lesson-2" data-nav="lesson-2">
+          <span class="nav-num" aria-hidden="true">2</span><span class="nav-title">Budgeting</span>
+          <svg class="icon nav-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+        </a>
+        <a class="nav-link nav-lesson" href="#lesson-3" data-nav="lesson-3">
+          <span class="nav-num" aria-hidden="true">3</span><span class="nav-title">Saving &amp; emergency fund</span>
+          <svg class="icon nav-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+        </a>
+        <a class="nav-link nav-lesson" href="#lesson-4" data-nav="lesson-4">
+          <span class="nav-num" aria-hidden="true">4</span><span class="nav-title">Debt &amp; credit</span>
+          <svg class="icon nav-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+        </a>
+        <a class="nav-link nav-lesson" href="#lesson-5" data-nav="lesson-5">
+          <span class="nav-num" aria-hidden="true">5</span><span class="nav-title">Banks &amp; inflation</span>
+          <svg class="icon nav-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+        </a>
+        <a class="nav-link nav-lesson" href="#lesson-6" data-nav="lesson-6">
+          <span class="nav-num" aria-hidden="true">6</span><span class="nav-title">Investing basics</span>
+          <svg class="icon nav-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+        </a>
+        <a class="nav-link nav-lesson" href="#lesson-7" data-nav="lesson-7">
+          <span class="nav-num" aria-hidden="true">7</span><span class="nav-title">Taxes &amp; insurance</span>
+          <svg class="icon nav-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+        </a>
+        <a class="nav-link nav-lesson" href="#lesson-8" data-nav="lesson-8">
+          <span class="nav-num" aria-hidden="true">8</span><span class="nav-title">Goals &amp; net worth</span>
+          <svg class="icon nav-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+        </a>
+
+        <p class="nav-label">Apply it</p>
+        <a class="nav-link" href="#plan" data-nav="plan">
+          <svg class="icon nav-icon" aria-hidden="true"><use href="#icon-flag"></use></svg>
+          <span>Your <span data-currency-label>CZK</span> plan</span>
+        </a>
+        <a class="nav-link" href="#review" data-nav="review">
+          <svg class="icon nav-icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+          <span>Review quiz</span>
+        </a>
+        <a class="nav-link" href="#next" data-nav="next">
+          <svg class="icon nav-icon" aria-hidden="true"><use href="#icon-compass"></use></svg>
+          <span>What next?</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="side-progress-card">
+          <div class="side-progress-head"><span>Course progress</span><span id="side-progress-pct">0%</span></div>
+          <div class="meter" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="side-meter"><span id="side-progress-bar"></span></div>
+          <div class="side-progress-meta"><span id="side-lessons-count">0/8 lessons</span><span id="side-quiz-count">0/16 quiz correct</span></div>
+        </div>
+        <div class="side-actions">
+          <div class="side-action-group">
+            <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">
+              <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+              <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+            </button>
+            <div class="lang-switch" role="group" aria-label="Language" data-lang-switch>
+              <button type="button" class="lang-btn is-active" data-set-lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+              <button type="button" class="lang-btn" data-set-lang="cs" aria-pressed="false" aria-label="Čeština" title="Čeština">CZ</button>
+            </div>
+          </div>
+          <button class="text-button" type="button" data-reset-progress>Reset progress</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main id="main">
+      <!-- Hero -->
+      <section id="overview" aria-labelledby="hero-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow eyebrow-light"><span class="pulse-dot" aria-hidden="true"></span>Financial literacy · CZK · EUR · USD</p>
+            <h1 id="hero-title">Money,<br><em>made clear.</em></h1>
+            <p class="hero-lede">A short, practical course built around your real numbers — your income, your spending, and a plan you can actually follow.</p>
+            <div class="hero-actions">
+              <a class="btn btn-lime" href="#lesson-1"><span>Start Lesson 1</span> <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+              <a class="btn btn-ghost" href="#plan">See your plan</a>
+            </div>
+            <div class="hero-chips" aria-label="Course facts">
+              <span class="chip">8 lessons</span>
+              <span class="chip">16 quiz questions</span>
+              <span class="chip">~20 min read</span>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="snapshot">
+              <div class="snapshot-head">
+                <span>Your snapshot</span>
+                <span class="status-dot"><span class="pulse-dot" aria-hidden="true"></span><span id="snapshot-status-text">On track</span></span>
+              </div>
+              <div class="snapshot-main">
+                <div class="ring-wrap" id="snapshot-ring" role="img" aria-label="Emergency fund progress">
+                  <svg viewBox="0 0 128 128" aria-hidden="true">
+                    <circle class="ring-track" cx="64" cy="64" r="52"></circle>
+                    <circle class="ring-value" id="snapshot-ring-value" cx="64" cy="64" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+                  </svg>
+                  <div class="ring-center"><strong id="snapshot-ring-pct">—</strong><span id="snapshot-ring-label">of 3-month fund</span></div>
+                </div>
+                <div class="snapshot-figures">
+                  <div class="snapshot-figure"><span>Emergency fund</span><strong><span id="snapshot-ef">0</span> <small id="snapshot-ef-code" data-currency-label>CZK</small></strong><em id="snapshot-ef-target">Set a target</em></div>
+                  <div class="snapshot-figure"><span>Credit card</span><strong><span id="snapshot-card">0</span> <small id="snapshot-card-code" data-currency-label>CZK</small></strong><em id="snapshot-card-note">Paid off</em></div>
+                </div>
+              </div>
+              <div class="snapshot-list">
+                <div><span>Monthly surplus</span><strong id="snapshot-surplus">0 CZK</strong></div>
+                <div><span>Savings rate</span><strong id="snapshot-rate">0%</strong></div>
+                <div><span>Net income</span><strong id="snapshot-income">0 CZK</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-strip" aria-label="Course progress">
+          <div class="progress-strip-copy">
+            <span class="progress-label">Your progress</span>
+            <strong id="hero-progress-text">0 of 8 lessons complete</strong>
+          </div>
+          <div class="meter meter-lg" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="hero-meter"><span id="hero-progress-bar"></span></div>
+          <div class="progress-strip-badge" id="hero-quiz-text">0/16 quiz correct</div>
+        </div>
+
+        <div class="setup-banner" id="setup-banner" hidden>
+          <div>
+            <strong>Let’s make this yours</strong>
+            <p>Add your take-home pay, monthly spending and budgets in <strong>My money</strong> — your dashboard, lessons, roadmap and tracker update automatically.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="#money">Set up my plan</a>
+        </div>
+
+        <h2 class="sr-only">How this course works</h2>
+        <div class="how-grid">
+          <div class="how-card">
+            <span class="how-num">01</span>
+            <div><h3>Learn the idea</h3><p>Short lessons, plain language, no jargon walls.</p></div>
+          </div>
+          <div class="how-card">
+            <span class="how-num">02</span>
+            <div><h3>Quiz yourself</h3><p>Instant feedback and explanations. Retry any lesson question.</p></div>
+          </div>
+          <div class="how-card">
+            <span class="how-num">03</span>
+            <div><h3>Apply it in your currency</h3><p>A real plan built on your income, debts and emergency fund — in CZK, EUR or USD.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lessons -->
+      <section id="lessons" class="section" aria-labelledby="lessons-title">
+        <header class="section-head">
+          <span class="eyebrow">The course</span>
+          <h2 id="lessons-title">Eight lessons. One clear plan.</h2>
+          <p>Work through in order, or jump to any topic from the menu. Mark lessons complete as you go — your progress is saved to your account.</p>
+        </header>
+
+        <div class="lesson-list">
+          <!-- Lesson 1 -->
+          <article class="lesson" id="lesson-1" data-lesson="1">
+            <header class="lesson-head">
+              <div class="lesson-id">
+                <span class="lesson-number" aria-hidden="true">01</span>
+                <div>
+                  <p class="lesson-kicker">Foundations · 2 min</p>
+                  <h2 class="lesson-title">Money basics: the three numbers</h2>
+                </div>
+              </div>
+              <button class="complete-btn" type="button" data-complete-lesson="1" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Mark complete</span>
+              </button>
+            </header>
+            <div class="lesson-body">
+              <p class="lede">Financial literacy is simply <strong>making informed decisions about money</strong>. It starts with knowing three numbers.</p>
+
+              <div class="mini-grid">
+                <div class="mini-card"><span class="mini-num">01</span><h3>Income</h3><p>Money coming in. Budget with your <strong>take-home</strong> pay — after tax.</p></div>
+                <div class="mini-card"><span class="mini-num">02</span><h3>Spending</h3><p>Money going out. Cover needs first, then wants.</p></div>
+                <div class="mini-card"><span class="mini-num">03</span><h3>Savings</h3><p>What you keep. The gap between income and spending.</p></div>
+              </div>
+
+              <div class="formula-box">Income − Spending <span>=</span> What you keep</div>
+
+              <p>Most people focus on income. What matters most is <strong>what you keep</strong>.</p>
+
+              <h3>Needs vs. wants</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Needs vs. wants comparison">
+                <table>
+                  <thead><tr><th>Needs</th><th>Wants</th></tr></thead>
+                  <tbody>
+                    <tr><td>Housing, food, utilities, transport to work, basic health care</td><td>Eating out, streaming, new clothes, upgrades</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Wants aren’t bad — they just shouldn’t crowd out needs and savings.</p>
+
+              <h3>Pay yourself first</h3>
+              <p>Instead of saving “whatever is left,” move money to savings <strong>as soon as income arrives</strong>:</p>
+              <div class="flow-row" aria-label="Income goes to savings first, then spending">
+                <span class="flow-pill">Income</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                <span class="flow-pill accent">Savings first</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                <span class="flow-pill">Spend the rest</span>
+              </div>
+              <p>Start small. Even 5–10% builds the habit.</p>
+
+              <div class="callout warm">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-coins"></use></svg></span>
+                <div><strong>In your plan</strong><p id="l1-plan-callout">Add your take-home pay and monthly spending in <strong>My money</strong> to see your personal snapshot.</p></div>
+              </div>
+
+              <h3>Your net worth</h3>
+              <p>A simple scorecard for your money:</p>
+              <div class="formula-box">Net worth <span>=</span> What you own − What you owe</div>
+              <div class="two-col">
+                <div class="compare-card"><h4><span class="dot dot-green" aria-hidden="true"></span>What you own</h4><p>Cash, bank balances, investments, property.</p></div>
+                <div class="compare-card"><h4><span class="dot dot-amber" aria-hidden="true"></span>What you owe</h4><p>Loans, credit card balances, unpaid bills.</p></div>
+              </div>
+              <p>Net worth tells you whether you’re moving forward over time — not whether you’re a “good” or “bad” person with money.</p>
+
+              <div class="takeaway">
+                <span class="takeaway-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Remember</strong><p>Focus on what you keep, not just what you earn — then pay savings first.</p></div>
+              </div>
+              <div class="quiz" data-quiz="l1"></div>
+            </div>
+          </article>
+
+          <!-- Lesson 2 -->
+          <article class="lesson" id="lesson-2" data-lesson="2">
+            <header class="lesson-head">
+              <div class="lesson-id">
+                <span class="lesson-number" aria-hidden="true">02</span>
+                <div>
+                  <p class="lesson-kicker">Planning · 2 min</p>
+                  <h2 class="lesson-title">Budgeting that actually works</h2>
+                </div>
+              </div>
+              <button class="complete-btn" type="button" data-complete-lesson="2" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Mark complete</span>
+              </button>
+            </header>
+            <div class="lesson-body">
+              <p class="lede">A budget is not a punishment. It’s <strong>a plan for your money before your money gets a plan for you</strong>.</p>
+
+              <h3>The 3 budget rules</h3>
+              <ol class="rule-list">
+                <li><strong>Start with take-home income.</strong> Use the money actually hitting your account.</li>
+                <li><strong>Pay savings first.</strong> Move it out on payday — not “whatever’s left.”</li>
+                <li><strong>Give every <span data-currency-unit>koruna</span> a job.</strong> Income − needs − wants − savings = 0 unallocated.</li>
+              </ol>
+
+              <h3>Your budget on one page</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Monthly budget buckets">
+                <table>
+                  <thead><tr><th>Bucket</th><th>What’s inside</th><th class="num-col">Monthly plan</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Needs &amp; obligations</strong></td><td>Housing, loans, utilities, essential bills</td><td class="num-col" id="l2-needs">50,251 CZK</td></tr>
+                    <tr><td><strong>Life &amp; wants</strong></td><td>Food, transport, insurance, phone, wants</td><td class="num-col" id="l2-wants">15,000 CZK</td></tr>
+                    <tr><td><strong>Surplus</strong></td><td>Savings + extra debt payoff</td><td class="num-col" id="l2-surplus">20,749 CZK</td></tr>
+                    <tr class="total-row"><td><strong>Total allocated</strong></td><td>Every <span data-currency-unit>koruna</span> has a job</td><td class="num-col"><strong id="l2-total">86,000 CZK</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Make savings specific</h3>
+              <p>“Savings” is vague. Split it into named goals:</p>
+              <ul class="clean-list">
+                <li><strong>Emergency fund:</strong> 3–6 months of essential expenses. Your plan’s 3-month target is <strong id="l2-ef-detail">about 195,753 CZK (3 × 65,251 CZK)</strong>.</li>
+                <li><strong>Short-term goals:</strong> travel, a course, a car — money you’ll need within a few years.</li>
+                <li><strong>Long-term goals:</strong> investing and retirement — we cover these in Lesson 6.</li>
+              </ul>
+
+              <div class="callout">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>When income changes, something else has to change too.</strong><p>If income drops, needs stay fixed and you still want to save the same amount, wants must shrink. That’s the trade-off a budget makes visible.</p></div>
+              </div>
+
+              <h3>Keep it alive</h3>
+              <ul class="clean-list">
+                <li><strong>Weekly:</strong> 10 minutes to check spending.</li>
+                <li><strong>Monthly:</strong> adjust the plan — no guilt, just data.</li>
+              </ul>
+
+              <div class="takeaway">
+                <span class="takeaway-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Remember</strong><p>Give every <span data-currency-unit>koruna</span> a job, pay savings first, and adjust when income changes.</p></div>
+              </div>
+              <div class="quiz" data-quiz="l2"></div>
+            </div>
+          </article>
+
+          <!-- Lesson 3 -->
+          <article class="lesson" id="lesson-3" data-lesson="3">
+            <header class="lesson-head">
+              <div class="lesson-id">
+                <span class="lesson-number" aria-hidden="true">03</span>
+                <div>
+                  <p class="lesson-kicker">Safety net · 3 min</p>
+                  <h2 class="lesson-title">Saving &amp; your emergency fund</h2>
+                </div>
+              </div>
+              <button class="complete-btn" type="button" data-complete-lesson="3" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Mark complete</span>
+              </button>
+            </header>
+            <div class="lesson-body">
+              <p class="lede">Saving is money you’ll need soon. Investing is money you won’t touch for years. Your emergency fund is the first kind.</p>
+
+              <h3>Saving vs. investing</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Saving vs. investing comparison">
+                <table>
+                  <thead><tr><th scope="col"><span class="sr-only">Category</span></th><th scope="col">Saving</th><th scope="col">Investing</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Time horizon</strong></td><td>0–3 years</td><td>5+ years</td></tr>
+                    <tr><td><strong>Main goal</strong></td><td>Safety + access</td><td>Growth</td></tr>
+                    <tr><td><strong>Risk</strong></td><td>Very low</td><td>Can fall 20–50% temporarily</td></tr>
+                    <tr><td><strong>Examples</strong></td><td>Savings account, term deposit</td><td>Funds / ETFs, stocks, bonds, real estate</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Never put your emergency fund in investments — it could be down exactly when you need it.</p>
+
+              <h3>What is an emergency fund?</h3>
+              <p>Cash set aside for <strong>unexpected, necessary expenses</strong>:</p>
+              <ul class="clean-list">
+                <li>Job loss or a drop in income</li>
+                <li>A medical emergency</li>
+                <li>An urgent home or car repair</li>
+              </ul>
+              <p>It is <strong>not</strong> for sales, holidays, or “I really want it.”</p>
+
+              <h3>How much?</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Emergency fund stages and your plan">
+                <table>
+                  <thead><tr><th>Stage</th><th>Rule</th><th>Your plan</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Starter fund</strong></td><td>1 month of needs</td><td id="l3-starter-cell"><strong>50,251 CZK</strong> — you already have 40,000 CZK</td></tr>
+                    <tr><td><strong>Full fund</strong></td><td>3–6 months of essential spending</td><td id="l3-full-cell"><strong>195,753 CZK</strong> for 3 months · 391,506 CZK for 6</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small-note">Your plan uses 3 × your full monthly spending of <strong id="l3-monthly-spend">65,251 CZK</strong>. If your income is irregular, aim closer to 6 months.</p>
+
+              <h3>Where should it live?</h3>
+              <p>A <strong>separate, easy-access savings account</strong> — ideally interest-bearing and protected by your country’s deposit insurance (in Czechia, up to €100,000 per person per bank). Keep it apart from your everyday account so it’s not too easy to spend.</p>
+
+              <h3>Sinking funds</h3>
+              <p>For <strong>expected</strong> irregular costs — car insurance, repairs, gifts, annual bills — save a little monthly. Example: a <strong><span data-czk="12000">12,000 CZK</span></strong> yearly bill = <strong><span data-czk="1000">1,000 CZK</span>/month</strong>. This stops “surprises” from becoming emergencies.</p>
+
+              <div class="callout tip">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-shield"></use></svg></span>
+                <div><strong>Real-life check</strong><p>Your car suddenly needs a <strong>600</strong> repair. You have <strong>6,500</strong> in your emergency fund and normally save <strong>1,000/month</strong>.</p><p>Paying from this month’s income and saving 400 leaves you in the same place as using the fund and saving 1,000: <strong>6,900</strong>. The fund matters most when the repair is bigger than your monthly savings.</p></div>
+              </div>
+
+              <div class="takeaway">
+                <span class="takeaway-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Remember</strong><p>Keep it separate and easy to access. Use it only for real emergencies — then rebuild it.</p></div>
+              </div>
+              <div class="quiz" data-quiz="l3"></div>
+            </div>
+          </article>
+
+          <!-- Lesson 4 -->
+          <article class="lesson" id="lesson-4" data-lesson="4">
+            <header class="lesson-head">
+              <div class="lesson-id">
+                <span class="lesson-number" aria-hidden="true">04</span>
+                <div>
+                  <p class="lesson-kicker">Borrowing wisely · 3 min</p>
+                  <h2 class="lesson-title">Debt &amp; credit: know the cost</h2>
+                </div>
+              </div>
+              <button class="complete-btn" type="button" data-complete-lesson="4" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Mark complete</span>
+              </button>
+            </header>
+            <div class="lesson-body">
+              <p class="lede">Debt isn’t automatically bad — it’s a tool with a cost. Know what the debt costs you.</p>
+
+              <h3>The 5 words to know</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Debt terms and meanings">
+                <table>
+                  <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Principal</strong></td><td>The amount you borrowed</td></tr>
+                    <tr><td><strong>Interest rate / APR</strong></td><td>The yearly cost of borrowing</td></tr>
+                    <tr><td><strong>Minimum payment</strong></td><td>Smallest amount due — designed to keep you in debt longer</td></tr>
+                    <tr><td><strong>Term</strong></td><td>How long you have to repay</td></tr>
+                    <tr><td><strong>Credit score</strong></td><td>A number lenders use to judge how risky you are to lend to</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>The real cost of debt</h3>
+              <div class="formula-box">Cost <span>≈</span> Balance × Interest rate × Time</div>
+              <p>A <strong><span data-czk="10000">10,000 CZK</span></strong> balance at <strong>20% APR</strong> costs roughly <strong><span data-czk="2000">2,000 CZK</span> per year</strong> if you don’t pay it down. High-interest debt grows fast.</p>
+
+              <h3>Rules of thumb</h3>
+              <ol class="rule-list">
+                <li><strong>Pay the full statement balance</strong> on credit cards by the due date → no interest.</li>
+                <li><strong>Minimum payments are a trap</strong> — they stretch debt over years.</li>
+                <li><strong>Prioritize high-interest debt first</strong> (often 15–25%+ APR).</li>
+                <li><strong>Borrow for needs or assets that grow, not wants</strong> — a phone on 24% APR is a want with a heavy price.</li>
+                <li><strong>Borrowing should not replace an emergency fund</strong> — short-term debt is often a symptom of no buffer.</li>
+              </ol>
+
+              <h3>Keep your credit healthy</h3>
+              <ul class="clean-list">
+                <li>Pay every bill <strong>on time</strong>.</li>
+                <li>Keep card balances <strong>low relative to your limit</strong>.</li>
+                <li>Don’t apply for lots of credit at once.</li>
+                <li>Check your credit report periodically for errors.</li>
+              </ul>
+
+              <div class="callout warm">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-sparkles"></use></svg></span>
+                <div><strong>Your credit card</strong><p id="l4-card-callout">Add your card balance in <strong>My money</strong> to see your utilization and payoff priority.</p></div>
+              </div>
+
+              <h3>How much debt is manageable?</h3>
+              <p id="l4-debt-guide">As a rough guide, keep <strong>consumer debt payments</strong> (excluding the mortgage) under about <strong>15–20% of take-home pay</strong>. Adding a mortgage makes total obligations heavier — keep an eye on the whole picture.</p>
+
+              <div class="callout tip">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Czech statements — what to look for</strong><p><span class="term">úroková sazba</span> = interest rate · <span class="term">RPSN</span> = APR for loans · <span class="term">minimální splátka</span> = minimum card payment. Also check any early-repayment fee before overpaying.</p></div>
+              </div>
+
+              <h3>Payoff order: avalanche vs. snowball</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Debt payoff methods">
+                <table>
+                  <thead><tr><th>Method</th><th>How it works</th><th>Best for</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Avalanche</strong></td><td>Highest APR first</td><td>Mathematically cheapest — the default choice</td></tr>
+                    <tr><td><strong>Snowball</strong></td><td>Smallest balance first</td><td>Quick wins and motivation</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Either method works if you stick to it. <strong>Paying off a 24% card is a guaranteed 24% return</strong> — hard to beat.</p>
+
+              <div class="takeaway">
+                <span class="takeaway-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Remember</strong><p>Pay the full card balance before the due date; then attack the highest APR first.</p></div>
+              </div>
+              <div class="quiz" data-quiz="l4"></div>
+            </div>
+          </article>
+
+          <!-- Lesson 5 -->
+          <article class="lesson" id="lesson-5" data-lesson="5">
+            <header class="lesson-head">
+              <div class="lesson-id">
+                <span class="lesson-number" aria-hidden="true">05</span>
+                <div>
+                  <p class="lesson-kicker">Money mechanics · 2 min</p>
+                  <h2 class="lesson-title">Banks, interest &amp; inflation</h2>
+                </div>
+              </div>
+              <button class="complete-btn" type="button" data-complete-lesson="5" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Mark complete</span>
+              </button>
+            </header>
+            <div class="lesson-body">
+              <p class="lede">Where your money lives matters almost as much as how much you save.</p>
+
+              <h3>Where should money live?</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Where to keep savings">
+                <table>
+                  <thead><tr><th>Place</th><th>Best for</th><th>Watch out for</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Current account</strong><br><span class="term">běžný účet</span></td><td>Bills, daily spending</td><td>Usually little or no interest</td></tr>
+                    <tr><td><strong>Savings account</strong><br><span class="term">spořicí účet</span></td><td>Emergency fund</td><td>Check rate, access and withdrawal limits</td></tr>
+                    <tr><td><strong>Term deposit</strong><br><span class="term">termínovaný vklad</span></td><td>Money you won’t need for months</td><td>Locked in — not for emergencies</td></tr>
+                    <tr><td><strong>Investments</strong></td><td>Long-term goals (5+ years)</td><td>Can fall in value short term</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-shield"></use></svg></span>
+                <div><strong>Rule</strong><p>Your emergency fund goes in an <strong>easy-access savings account</strong>, not investments. In Czechia, deposits are protected up to <strong>€100,000 per person per bank</strong>.</p></div>
+              </div>
+
+              <h3>Interest and inflation</h3>
+              <div class="two-col">
+                <div class="compare-card"><h4><span class="dot dot-green" aria-hidden="true"></span>Interest</h4><p>What the bank pays you for keeping money there.</p></div>
+                <div class="compare-card"><h4><span class="dot dot-amber" aria-hidden="true"></span>Inflation</h4><p>How fast prices rise, so your money buys less over time.</p></div>
+              </div>
+              <p>The number that matters:</p>
+              <div class="formula-box">Real return <span>≈</span> Interest rate − Inflation</div>
+              <p>Example: a savings account pays <strong>2%</strong>, inflation is <strong>3%</strong> → your purchasing power falls by about <strong>1% per year</strong>. You see more money, but you can buy less.</p>
+              <p>That’s why a savings account is for <strong>safety and access</strong>, while long-term money needs a plan to grow.</p>
+
+              <div class="takeaway">
+                <span class="takeaway-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Remember</strong><p>If interest is below inflation, cash in the bank is quietly losing purchasing power.</p></div>
+              </div>
+              <div class="quiz" data-quiz="l5"></div>
+            </div>
+          </article>
+
+          <!-- Lesson 6 -->
+          <article class="lesson" id="lesson-6" data-lesson="6">
+            <header class="lesson-head">
+              <div class="lesson-id">
+                <span class="lesson-number" aria-hidden="true">06</span>
+                <div>
+                  <p class="lesson-kicker">Long-term growth · 3 min</p>
+                  <h2 class="lesson-title">Investing basics: let time work</h2>
+                </div>
+              </div>
+              <button class="complete-btn" type="button" data-complete-lesson="6" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Mark complete</span>
+              </button>
+            </header>
+            <div class="lesson-body">
+              <p class="lede">Investing is how long-term money grows. It is <strong>not</strong> a faster savings account.</p>
+
+              <h3>The golden order of money</h3>
+              <ol class="rule-list">
+                <li>Cover essentials</li>
+                <li>Build a starter emergency fund</li>
+                <li>Pay off high-interest debt</li>
+                <li>Finish a 3–6 month emergency fund</li>
+                <li>Invest for long-term goals</li>
+              </ol>
+              <div class="callout">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-compass"></use></svg></span>
+                <div><strong>Where you are now</strong><p>Clear the credit card → build the emergency fund. Investing comes after — and that’s fine.</p></div>
+              </div>
+
+              <h3>What investing actually is</h3>
+              <p>You buy an <strong>asset</strong> and expect it to produce a return over time.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Asset types and risk levels">
+                <table>
+                  <thead><tr><th>Asset</th><th>What it is</th><th>Risk level</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Stocks</strong></td><td>Ownership in a company</td><td>High</td></tr>
+                    <tr><td><strong>Bonds</strong></td><td>A loan to a government or company</td><td>Medium–low</td></tr>
+                    <tr><td><strong>Funds / ETFs</strong></td><td>A basket of many stocks or bonds</td><td>Varies — often diversified</td></tr>
+                    <tr><td><strong>Real estate</strong></td><td>Property</td><td>High cost, hard to sell quickly</td></tr>
+                    <tr><td><strong>Cash</strong></td><td>Savings account</td><td>Very low — loses to inflation</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>For most beginners, <strong>low-cost, diversified funds or ETFs</strong> are the simplest building block. Diversification means not betting everything on one company or country.</p>
+
+              <h3>The magic of compounding</h3>
+              <p><strong><span data-czk="10000">10,000 CZK</span>/month</strong> invested for <strong>20 years</strong> at an average <strong>7% annual return</strong>:</p>
+              <div class="mini-grid">
+                <div class="mini-card"><span class="mini-num">You put in</span><h4><span data-czk="2400000">2,400,000 CZK</span></h4><p><span data-czk="120000">120,000 CZK</span> a year for 20 years.</p></div>
+                <div class="mini-card"><span class="mini-num">Estimated end value</span><h4>~<span data-czk="5200000">5,200,000 CZK</span></h4><p>If returns arrive as assumed.</p></div>
+                <div class="mini-card"><span class="mini-num">Growth</span><h4>~<span data-czk="2800000">2,800,000 CZK</span></h4><p>Before taxes, inflation and fees.</p></div>
+              </div>
+              <p class="small-note">Returns aren’t guaranteed. The lesson: <strong>time in the market</strong> matters more than timing the market.</p>
+
+              <h3>Beginner mistakes to avoid</h3>
+              <ul class="clean-list">
+                <li>Investing your emergency fund</li>
+                <li>Chasing “hot tips” or guaranteed high returns</li>
+                <li>Panic-selling when markets fall</li>
+                <li>Checking your portfolio every day</li>
+                <li>Ignoring fees — 1% per year adds up over decades</li>
+                <li>Stopping contributions during a downturn</li>
+              </ul>
+
+              <div class="callout tip">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-coins"></use></svg></span>
+                <div><strong>Czechia note</strong><p>You may hear about <span class="term">DIP</span> or pension savings — tax-advantaged long-term products. Worth exploring later; first get the debt and emergency fund done.</p></div>
+              </div>
+
+              <div class="takeaway">
+                <span class="takeaway-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Remember</strong><p>Only invest money you won’t need for 5+ years — diversify, keep fees low, and stay invested.</p></div>
+              </div>
+              <div class="quiz" data-quiz="l6"></div>
+            </div>
+          </article>
+
+          <!-- Lesson 7 -->
+          <article class="lesson" id="lesson-7" data-lesson="7">
+            <header class="lesson-head">
+              <div class="lesson-id">
+                <span class="lesson-number" aria-hidden="true">07</span>
+                <div>
+                  <p class="lesson-kicker">Protection · 2 min</p>
+                  <h2 class="lesson-title">Taxes &amp; insurance without the headache</h2>
+                </div>
+              </div>
+              <button class="complete-btn" type="button" data-complete-lesson="7" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Mark complete</span>
+              </button>
+            </header>
+            <div class="lesson-body">
+              <p class="lede">Both protect your money. Taxes fund public services; insurance protects you from big losses.</p>
+
+              <h3>Taxes — the basics</h3>
+              <ul class="clean-list">
+                <li><strong>Gross salary</strong> is what the employer advertises. <strong>Net salary</strong> is what actually reaches your account.</li>
+                <li>In Czechia, income tax and <strong>social and health contributions</strong> are usually withheld from your salary automatically. Employee income tax is 15% (23% on higher incomes).</li>
+                <li>Tax isn’t on everything: credits and deductions reduce what you owe.</li>
+                <li>If you only have employment income, your employer can often do an annual settlement (<span class="term">roční zúčtování</span>); otherwise you file a return.</li>
+                <li>Keep receipts for anything you might claim.</li>
+                <li><strong>Investments can be taxed too.</strong> Czechia has rules like the 3-year holding test and tax-advantaged products (DIP, pension savings) — we’ll cover those when you’re ready to invest.</li>
+              </ul>
+              <div class="callout">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-coins"></use></svg></span>
+                <div><strong>Beginner rule</strong><p>Check your payslip and know your net income. That’s the number you budget with — for you, <strong id="l7-net-income">86,000 CZK</strong>.</p></div>
+              </div>
+
+              <h3>Insurance — the basics</h3>
+              <p>Insurance swaps a small, certain cost (<strong>premium</strong>) for protection against a large, uncertain loss. You pay monthly; the insurer covers the big event.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="What to insure vs. self-insure">
+                <table>
+                  <thead><tr><th>Usually worth insuring</th><th>Usually self-insure</th></tr></thead>
+                  <tbody>
+                    <tr><td>Home / apartment</td><td>Phone case</td></tr>
+                    <tr><td>Car liability (<span class="term">povinné ručení</span> — required)</td><td>Small electronics repair</td></tr>
+                    <tr><td>Health / disability / income loss</td><td>Extended warranties</td></tr>
+                    <tr><td>Life insurance if others depend on your income</td><td>“Insurance as investment” products</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4 class="subhead">Four principles</h4>
+              <ol class="rule-list">
+                <li><strong>Insure what you can’t afford to lose.</strong> Your emergency fund handles small surprises.</li>
+                <li><strong>Read the exclusions</strong> — what isn’t covered matters as much as what is.</li>
+                <li><strong>Check the deductible</strong> (<span class="term">spoluúčast</span>) — the amount you pay before insurance kicks in.</li>
+                <li><strong>Keep it simple.</strong> Insurance is protection, not an investment.</li>
+              </ol>
+              <p>Your <strong id="l7-ef-current">40,000 CZK</strong> emergency fund is self-insurance for life’s small shocks. Insurance is for the big ones.</p>
+
+              <div class="takeaway">
+                <span class="takeaway-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Remember</strong><p>Know your net pay, and insure the big, rare losses — self-insure the small stuff.</p></div>
+              </div>
+              <div class="quiz" data-quiz="l7"></div>
+            </div>
+          </article>
+
+          <!-- Lesson 8 -->
+          <article class="lesson" id="lesson-8" data-lesson="8">
+            <header class="lesson-head">
+              <div class="lesson-id">
+                <span class="lesson-number" aria-hidden="true">08</span>
+                <div>
+                  <p class="lesson-kicker">Big picture · 2 min</p>
+                  <h2 class="lesson-title">Goals &amp; net worth: your scorecard</h2>
+                </div>
+              </div>
+              <button class="complete-btn" type="button" data-complete-lesson="8" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Mark complete</span>
+              </button>
+            </header>
+            <div class="lesson-body">
+              <p class="lede">Net worth tells you whether you’re moving forward. Goals tell you where you’re going.</p>
+
+              <h3>Net worth — your money scorecard</h3>
+              <div class="formula-box">Net worth <span>=</span> What you own − What you owe</div>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Assets and liabilities">
+                <table>
+                  <thead><tr><th>Assets (own)</th><th>Liabilities (owe)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Cash + emergency fund</td><td>Mortgage balance</td></tr>
+                    <tr><td>Investments / savings</td><td>Other loan balances</td></tr>
+                    <tr><td>Property value (if included)</td><td>Credit card balance</td></tr>
+                    <tr><td>Car, other valuables</td><td>Unpaid bills / other debt</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Using what we know so far: <strong>assets</strong> include your <span id="l8-ef">40,000 CZK</span> emergency fund (plus any other savings); <strong>liabilities</strong> include your card balance of <span id="l8-card">11,168 CZK</span> plus any loan balances. Once the card is paid, your liabilities drop by that amount and your net worth rises by the same amount. Add your remaining loan balances to calculate your full net worth — no account numbers needed.</p>
+
+              <h3>Goals by time horizon</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Savings goals by time horizon">
+                <table>
+                  <thead><tr><th>Horizon</th><th>Examples</th><th>Where the money goes</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Short</strong> (under 1 year)</td><td>Pay off card, starter emergency fund</td><td>Savings account</td></tr>
+                    <tr><td><strong>Medium</strong> (1–5 years)</td><td>3–6 month emergency fund, clear loans, car</td><td>Savings / term deposit</td></tr>
+                    <tr><td><strong>Long</strong> (5+ years)</td><td>Investing, retirement</td><td>Diversified investments</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>A useful goal is <strong>SMART</strong>: specific, measurable, achievable, relevant, time-bound.</p>
+              <div class="two-col">
+                <div class="compare-card compare-weak"><h4>Weak goal</h4><p>“Save more.”</p></div>
+                <div class="compare-card compare-strong"><h4>Strong goal</h4><p id="l8-smart-goal">“Save <strong>195,753 CZK</strong> for a 3-month emergency fund <strong>in about 8–9 months</strong>.”</p></div>
+              </div>
+
+              <h3>Your one-page plan</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Your savings goals, targets and timelines">
+                <table>
+                  <thead><tr><th>Goal</th><th class="num-col">Target</th><th>Timeline</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Clear credit card</strong></td><td class="num-col" id="l8-plan-card-target">11,168 → 0</td><td id="l8-plan-card-time">This month</td></tr>
+                    <tr><td><strong>Cover 1 month of spending</strong></td><td class="num-col" id="l8-plan-one-month">65,251 in EF</td><td>Next milestone</td></tr>
+                    <tr><td><strong>3-month emergency fund</strong></td><td class="num-col" id="l8-plan-ef-target">195,753 in EF</td><td id="l8-plan-ef-time">In about 8–9 months</td></tr>
+                    <tr><td><strong>Next debt</strong></td><td class="num-col">Higher APR first</td><td>After EF</td></tr>
+                    <tr><td><strong>Mortgage</strong></td><td class="num-col">Continue payments</td><td>Last unless rate is high</td></tr>
+                    <tr><td><strong>Investing</strong></td><td class="num-col">Long-term goals</td><td>After debt + EF are solid</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong id="l8-summary">Monthly surplus: 20,749 CZK (24.1% savings rate).</strong> Review your plan and net worth every 3 months — adjust, don’t judge.</p>
+
+              <div class="takeaway">
+                <span class="takeaway-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <div><strong>Remember</strong><p>Net worth = what you own − what you owe. Review it every 3 months and keep goals specific.</p></div>
+              </div>
+              <div class="quiz" data-quiz="l8"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- My money -->
+      <section id="money" class="section" aria-labelledby="money-title">
+        <header class="section-head">
+          <span class="eyebrow">My money</span>
+          <h2 id="money-title">Your salary, your spending, your tracker.</h2>
+          <p>Set your monthly plan, then log what you actually spend. Add month-by-month budgets to compare plan with reality — everything is saved to your private account.</p>
+        </header>
+
+        <div class="money-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div><span class="panel-kicker">Monthly plan</span><h3>Income &amp; spending</h3></div>
+              <span class="badge badge-neutral" id="money-plan-badge">Account: Learner</span>
+            </div>
+            <label class="currency-picker currency-row">
+              <span class="currency-picker-label">Currency</span>
+              <select class="currency-select" id="money-currency-select" data-currency-select aria-label="Display currency">
+                <option value="CZK">CZK — Czech koruna</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="USD">USD — US dollar</option>
+              </select>
+            </label>
+            <p class="rates-note" id="rates-note">Conversion rates are checked on login — live from the web when online, otherwise from the environment fallback.</p>
+            <form id="plan-form" class="plan-form" novalidate>
+              <div class="field-grid">
+                <label class="field field-wide">
+                  <span>Monthly net salary (<span data-currency-label>CZK</span>)</span>
+                  <input type="number" id="plan-income" name="income" min="0" step="100" inputmode="numeric" placeholder="e.g. 50000" required>
+                  <small>Take-home pay, after tax. Changing currency converts your plan, spending log and budgets at the current exchange rates.</small>
+                </label>
+                <label class="field">
+                  <span>Needs &amp; obligations (<span data-currency-label>CZK</span>/month)</span>
+                  <input type="number" id="plan-needs" name="needs" min="0" step="100" inputmode="numeric" placeholder="e.g. 25000" required>
+                  <small>Housing, loans, utilities, essential bills.</small>
+                </label>
+                <label class="field">
+                  <span>Life &amp; wants (<span data-currency-label>CZK</span>/month)</span>
+                  <input type="number" id="plan-wants" name="wants" min="0" step="100" inputmode="numeric" placeholder="e.g. 10000" required>
+                  <small>Food, transport, insurance, phone, fun, shopping.</small>
+                </label>
+                <label class="field">
+                  <span>Emergency fund saved (<span data-currency-label>CZK</span>)</span>
+                  <input type="number" id="plan-ef" name="emergencyFund" min="0" step="100" inputmode="numeric" placeholder="e.g. 40000">
+                  <small>Cash in a separate savings account.</small>
+                </label>
+                <label class="field">
+                  <span>Credit card balance (<span data-currency-label>CZK</span>)</span>
+                  <input type="number" id="plan-card" name="creditCard" min="0" step="100" inputmode="numeric" placeholder="e.g. 10000">
+                  <small>Current balance you owe.</small>
+                </label>
+                <label class="field field-wide">
+                  <span>Credit card limit (<span data-currency-label>CZK</span>)</span>
+                  <input type="number" id="plan-limit" name="creditLimit" min="0" step="100" inputmode="numeric" placeholder="e.g. 25000">
+                  <small>Used to calculate utilization. Leave blank if you don’t have a card.</small>
+                </label>
+              </div>
+              <div class="plan-preview" id="plan-preview" aria-live="polite">Enter your take-home salary to see your monthly surplus and savings rate.</div>
+              <p class="form-error" id="plan-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Save plan</span></button>
+                <button type="button" class="btn btn-outline btn-sm" id="plan-revert">Undo changes</button>
+                <button type="button" class="btn btn-outline btn-sm" id="plan-example" title="Fill the form with the example plan from the course (saves only when you click Save plan)">Load example</button>
+              </div>
+            </form>
+            <p class="small-note">Update your plan whenever income or spending changes — your dashboard, lessons, roadmap and tracker recalculate automatically.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><span class="panel-kicker">Spending log</span><h3>Add an expense</h3></div>
+            </div>
+            <form id="expense-form" class="expense-form" novalidate>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Amount (<span data-currency-label>CZK</span>)</span>
+                  <input type="number" id="expense-amount" name="amount" min="1" step="1" inputmode="decimal" placeholder="e.g. 450" required>
+                </label>
+                <label class="field">
+                  <span>Date</span>
+                  <input type="date" id="expense-date" name="date" required>
+                </label>
+                <label class="field field-wide">
+                  <span>Category</span>
+                  <select id="expense-category" name="category">
+                    <option value="housing">Housing &amp; rent</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="food">Food &amp; groceries</option>
+                    <option value="transport">Transport</option>
+                    <option value="debt">Loans &amp; debt</option>
+                    <option value="insurance">Insurance &amp; health</option>
+                    <option value="phone">Phone &amp; internet</option>
+                    <option value="fun">Fun &amp; eating out</option>
+                    <option value="shopping">Shopping &amp; wants</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label class="field field-wide">
+                  <span>Note <em>(optional)</em></span>
+                  <input type="text" id="expense-note" name="note" maxlength="60" placeholder="e.g. Lidl groceries" autocomplete="off">
+                </label>
+              </div>
+              <p class="form-error" id="expense-error" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-sm btn-block"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg><span>Add expense</span></button>
+            </form>
+            <p class="small-note">Log spending as it happens. Use the month controls below to review any month, add budgets, export CSV or delete an entry to fix a mistake.</p>
+          </div>
+        </div>
+
+        <div class="panel budget-panel" id="budget-panel">
+          <div class="panel-head">
+            <div><span class="panel-kicker">Monthly budget options</span><h3>Limits for <span id="budget-month-label">this month</span></h3></div>
+            <div class="budget-actions">
+              <button class="btn btn-outline btn-sm" type="button" id="budget-copy-prev">Copy last month</button>
+              <button class="btn btn-outline btn-sm" type="button" id="budget-clear">Clear budgets</button>
+            </div>
+          </div>
+          <form id="budget-form" class="budget-form" novalidate>
+            <div class="budget-fields">
+              <label class="field budget-total-field">
+                <span>Total monthly spending limit (<span data-currency-label>CZK</span>)</span>
+                <input type="number" id="budget-total-input" min="0" step="100" inputmode="numeric" placeholder="e.g. 50000">
+                <small>Leave blank or 0 to use the sum of your category budgets instead.</small>
+              </label>
+              <div class="budget-status" id="budget-status" aria-live="polite">
+                <div class="budget-status-head"><span>Budget left</span><strong id="budget-status-amount">No budget yet</strong></div>
+                <div class="meter"><span id="budget-status-bar"></span></div>
+                <p id="budget-status-note">Set a total limit or category budgets for this month.</p>
+              </div>
+              <label class="field"><span>Housing &amp; rent</span><input type="number" data-budget-category="housing" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Utilities</span><input type="number" data-budget-category="utilities" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Food &amp; groceries</span><input type="number" data-budget-category="food" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Transport</span><input type="number" data-budget-category="transport" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Loans &amp; debt</span><input type="number" data-budget-category="debt" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Insurance &amp; health</span><input type="number" data-budget-category="insurance" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Phone &amp; internet</span><input type="number" data-budget-category="phone" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Fun &amp; eating out</span><input type="number" data-budget-category="fun" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Shopping &amp; wants</span><input type="number" data-budget-category="shopping" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+              <label class="field"><span>Other</span><input type="number" data-budget-category="other" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+            </div>
+            <p class="form-error" id="budget-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-sm"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Save budgets</span></button>
+              <span class="small-note budget-hint">Budgets are saved per month. Category rows show spent vs. limit whenever a limit is set.</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel tracker-panel">
+          <div class="tracker-head">
+            <div><span class="panel-kicker">Spending tracker</span><h3>What you’ve logged</h3></div>
+            <div class="tracker-tools">
+              <div class="month-nav" role="group" aria-label="Change month">
+                <button class="icon-button" type="button" id="month-prev" aria-label="Previous month" title="Previous month">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+                </button>
+                <label class="month-picker"><span class="sr-only">Month</span><input type="month" id="tracker-month" aria-label="Choose month"></label>
+                <button class="icon-button" type="button" id="month-next" aria-label="Next month" title="Next month">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+                </button>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="export-csv">
+                <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg><span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+          <div class="tracker-stats">
+            <div class="tracker-stat"><span>Logged this month</span><strong id="tracker-total">0 CZK</strong><small id="tracker-count">0 expenses</small></div>
+            <div class="tracker-stat"><span>Budget left</span><strong id="tracker-budget-left">No budget set</strong><small id="tracker-budget-note">Set one in monthly budget options</small></div>
+            <div class="tracker-stat"><span>Left from salary</span><strong id="tracker-left">No salary set</strong><small id="tracker-left-note">Add income in your plan</small></div>
+            <div class="tracker-stat"><span>Largest category</span><strong id="tracker-top-category">—</strong><small id="tracker-top-amount">No expenses yet</small></div>
+          </div>
+          <div class="tracker-body">
+            <div class="tracker-breakdown">
+              <h4>By category</h4>
+              <div id="category-breakdown" class="category-breakdown"></div>
+            </div>
+            <div class="tracker-list-wrap">
+              <h4>Expenses <span id="tracker-month-label"></span></h4>
+              <div id="expense-list" class="expense-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Your plan -->
+      <section id="plan" class="section" aria-labelledby="plan-title">
+        <header class="section-head">
+          <span class="eyebrow">Your plan</span>
+          <h2 id="plan-title">The 86,000 CZK plan.</h2>
+          <p>Everything from the lessons, applied to your real numbers. Net income, spending, one clear order of operations.</p>
+        </header>
+
+        <div class="plan-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div><span class="panel-kicker">Monthly budget</span><h3>Where your income goes</h3></div>
+              <span class="badge badge-green" id="plan-savings-badge">24.1% savings rate</span>
+            </div>
+            <div class="budget-stack" id="plan-budget-stack" role="img" aria-label="Monthly budget breakdown">
+              <span class="seg seg-obligations" id="plan-seg-needs"></span>
+              <span class="seg seg-life" id="plan-seg-wants"></span>
+              <span class="seg seg-surplus" id="plan-seg-surplus"></span>
+              <span class="seg seg-deficit" id="plan-seg-deficit" hidden></span>
+            </div>
+            <div class="legend">
+              <div class="legend-row"><span class="legend-dot dot-obligations" aria-hidden="true"></span><span>Needs &amp; obligations <small>housing, loans, utilities, essentials</small></span><strong id="plan-needs-value">50,251</strong></div>
+              <div class="legend-row"><span class="legend-dot dot-life" aria-hidden="true"></span><span>Life &amp; wants <small>food, transport, insurance, phone, wants</small></span><strong id="plan-wants-value">15,000</strong></div>
+              <div class="legend-row" id="plan-surplus-row"><span class="legend-dot dot-surplus" aria-hidden="true"></span><span>Surplus <small>savings + extra debt payoff</small></span><strong id="plan-surplus-value">20,749</strong></div>
+              <div class="legend-row" id="plan-deficit-row" hidden><span class="legend-dot dot-deficit" aria-hidden="true"></span><span>Deficit <small>spending above income</small></span><strong id="plan-deficit-value">0</strong></div>
+            </div>
+            <div class="budget-total"><span>Total income</span><span id="plan-total">86,000 CZK</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><span class="panel-kicker">Emergency fund</span><h3>Building your safety net</h3></div>
+              <span class="badge badge-lime" id="plan-ef-badge">On track</span>
+            </div>
+            <div class="ef-amount" id="plan-ef-amount">40,000 <span>/ 195,753 CZK</span></div>
+            <p class="ef-caption" id="plan-ef-caption">Current savings toward a 3-month target (3 × 65,251 CZK).</p>
+            <div class="ef-meter" id="plan-ef-meter" role="progressbar" aria-label="Emergency fund progress" aria-valuemin="0" aria-valuemax="195753" aria-valuenow="40000"><span id="plan-ef-meter-fill"></span></div>
+            <div class="ef-progress"><span id="plan-ef-funded">20.4% funded</span><span id="plan-ef-togo">155,753 CZK to go</span></div>
+            <div class="ef-stats">
+              <div class="ef-stat"><span>One month covered</span><strong id="plan-stat-one-month">65,251 CZK</strong></div>
+              <div class="ef-stat"><span>Monthly surplus</span><strong id="plan-stat-surplus">20,749 CZK</strong></div>
+              <div class="ef-stat"><span>EF after card payoff</span><strong id="plan-stat-after-card">49,581 CZK</strong></div>
+            </div>
+            <p class="small-note" id="plan-ef-note">Projection assumes this month’s surplus pays the card first, then goes to your emergency fund.</p>
+          </div>
+        </div>
+
+        <div class="panel timeline-panel">
+          <div class="panel-head">
+            <div><span class="panel-kicker">Order of operations</span><h3>Your payoff roadmap</h3></div>
+            <span class="badge badge-neutral">Recalculates live</span>
+          </div>
+          <div class="timeline" id="plan-timeline"></div>
+        </div>
+
+        <div class="panel debt-panel">
+          <div class="panel-head">
+            <div><span class="panel-kicker">Debt snapshot</span><h3>What gets paid, in what order</h3></div>
+          </div>
+          <div class="debt-grid" id="plan-debt-grid"></div>
+          <p class="small-note">Check any early-repayment fee before overpaying. Avalanche = highest APR first; snowball = smallest balance first. Either works — avalanche is usually cheapest.</p>
+        </div>
+      </section>
+
+      <!-- Review quiz -->
+      <section id="review" class="section" aria-labelledby="review-title">
+        <header class="section-head">
+          <span class="eyebrow">Final review</span>
+          <h2 id="review-title">Five questions. Lock it in.</h2>
+          <p>A quick mixed quiz from all eight lessons. Answer all five to see your score — then retake it any time.</p>
+        </header>
+        <div class="review-card">
+          <div class="quiz quiz-review" data-quiz="review"></div>
+          <div class="review-result" id="review-result" hidden></div>
+        </div>
+      </section>
+
+      <!-- What next -->
+      <section id="next" class="section" aria-labelledby="next-title">
+        <header class="section-head">
+          <span class="eyebrow">What next?</span>
+          <h2 id="next-title">You’ve learned the ideas. Now make them real.</h2>
+          <p>Three moves for this week, one checklist to finish your plan, and a few directions for going deeper.</p>
+        </header>
+
+        <div class="next-grid">
+          <div class="next-col">
+            <div class="action-card">
+              <div class="action-top">
+                <div><span class="panel-kicker">Step 1 · Finish the plan</span><h3>Gather 5 numbers</h3></div>
+                <span class="count-badge" data-check-progress="gather" data-progress-suffix="collected">0/5 collected</span>
+              </div>
+              <p>Your plan’s only missing pieces are the APRs and balances. Look them up in your banking app or statements — no account numbers needed.</p>
+              <div class="checklist">
+                <label class="check-item">
+                  <input type="checkbox" data-check="gather-card" data-group="gather">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text"><strong>Credit card:</strong> APR + minimum payment <span class="term">úroková sazba</span> · <span class="term">minimální splátka</span></span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="gather-loans" data-group="gather">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text"><strong>Other loans:</strong> APR + remaining balance + months left</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="gather-mortgage" data-group="gather">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text"><strong>Mortgage:</strong> interest rate + remaining balance</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="gather-fees" data-group="gather">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text"><strong>Early-repayment fees</strong> for any loan you might overpay</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="gather-limit" data-group="gather">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text"><strong>Credit limit:</strong> the spending limit on your credit card</span>
+                </label>
+              </div>
+              <div class="action-foot">
+                <button class="btn btn-outline btn-sm" type="button" data-copy-checklist>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg><span>Copy checklist</span>
+                </button>
+                <span class="foot-note">Bring these numbers to your next check-in to lock in the exact payoff order.</span>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <div class="action-top">
+                <div><span class="panel-kicker">Step 2 · Do this first</span><h3>Your next 3 actions</h3></div>
+                <span class="count-badge" data-check-progress="actions" data-progress-suffix="done">0/3 done</span>
+              </div>
+              <div class="checklist">
+                <label class="check-item">
+                  <input type="checkbox" data-check="action-card" data-group="actions">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text" id="action-card-text"><strong>Pay the credit card balance</strong> before the due date.</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="action-ef" data-group="actions">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text" id="action-ef-text"><strong>Move this month’s surplus</strong> to your emergency fund.</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="action-apr" data-group="actions">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text"><strong>Check your card APR</strong> and any loan rates — update your plan when you know them.</span>
+                </label>
+              </div>
+              <div class="callout warm compact">
+                <span class="callout-icon" aria-hidden="true"><svg class="icon"><use href="#icon-coins"></use></svg></span>
+                <div><strong id="next-callout-title">Keep the momentum</strong><p id="next-callout-text">Add your income and spending in My money to see your next milestone.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="next-col">
+            <div class="action-card">
+              <span class="panel-kicker">Lock it in</span>
+              <h3>Review &amp; keep it</h3>
+              <p>Take the five-question mixed review, then print or save this whole page as a PDF cheat sheet.</p>
+              <div class="stack-actions">
+                <a href="#review" class="btn btn-primary">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg><span>Take the review quiz</span>
+                </a>
+                <button class="btn btn-outline" type="button" data-print>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-printer"></use></svg><span>Print / Save as PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="action-card">
+              <div class="action-top">
+                <div><span class="panel-kicker">Every 3 months</span><h3>Your review ritual</h3></div>
+                <span class="count-badge" data-check-progress="ritual" data-progress-suffix="done">0/5 done</span>
+              </div>
+              <div class="checklist">
+                <label class="check-item">
+                  <input type="checkbox" data-check="ritual-ef" data-group="ritual">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text">Update your emergency fund balance</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="ritual-spend" data-group="ritual">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text">Check spending against your <span id="ritual-spend-target">15,000 CZK</span> life &amp; wants plan</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="ritual-networth" data-group="ritual">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text">Update net worth: assets − debts</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="ritual-rates" data-group="ritual">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text">Review APRs and early-repayment fees</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" data-check="ritual-goal" data-group="ritual">
+                  <span class="check-box" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                  <span class="check-text">Pick one goal for the next 3 months</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topics-panel">
+          <span class="panel-kicker">Where to go deeper</span>
+          <h3>Next learning topics</h3>
+          <div class="topics-grid">
+            <div class="topic-card"><span class="topic-icon" aria-hidden="true"><svg class="icon"><use href="#icon-coins"></use></svg></span><strong>Czech investing taxes</strong><p>The 3-year holding test, DIP and pension savings — once debt and your emergency fund are done.</p></div>
+            <div class="topic-card"><span class="topic-icon" aria-hidden="true"><svg class="icon"><use href="#icon-flag"></use></svg></span><strong>Mortgage overpayments</strong><p>Fixation periods, early-repayment fees and when overpaying actually makes sense.</p></div>
+            <div class="topic-card"><span class="topic-icon" aria-hidden="true"><svg class="icon"><use href="#icon-shield"></use></svg></span><strong>Sinking funds</strong><p>Break annual bills and irregular costs into small monthly amounts so they never surprise you.</p></div>
+            <div class="topic-card"><span class="topic-icon" aria-hidden="true"><svg class="icon"><use href="#icon-trend"></use></svg></span><strong>Net-worth tracker</strong><p>A simple quarterly snapshot of assets minus debts to watch your progress over time.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div>
+          <a class="brand footer-brand" href="#overview" aria-label="FinStart — back to top">
+            <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#icon-trend"></use></svg></span>
+            <span class="brand-text"><span class="brand-name">FinStart</span><span class="brand-sub">Money, made clear</span></span>
+          </a>
+          <p>General financial education, not individual financial advice. Figures come from your plan in your chosen currency (CZK, EUR or USD). Account, spending log, budgets and progress are saved to your FinStart account.</p>
+        </div>
+        <div class="footer-actions">
+          <button class="text-button" type="button" data-reset-progress>Reset progress</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+  </div>
+  <!-- /app-shell -->
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

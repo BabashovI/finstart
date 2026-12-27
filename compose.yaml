@@ -1,0 +1,55 @@
+name: finstart
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: finstart:latest
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      DB_PATH: /app/data/finstart.db
+      DEMO_ENABLED: "${DEMO_ENABLED:-1}"
+      SESSION_DAYS: "${SESSION_DAYS:-30}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      TRUST_PROXY: "${TRUST_PROXY:-0}"
+      RATES_LIVE: "${RATES_LIVE:-1}"
+      EUR_RATE_CZK: "${EUR_RATE_CZK:-25}"
+      USD_RATE_CZK: "${USD_RATE_CZK:-23}"
+    volumes:
+      - finstart_data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    stop_grace_period: 10s
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  finstart_data:
+    name: finstart_data

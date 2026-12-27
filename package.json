@@ -1,0 +1,22 @@
+{
+  "name": "finstart",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FinStart — full-stack financial literacy course, monthly spending tracker and budgets.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.mjs",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f app"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
